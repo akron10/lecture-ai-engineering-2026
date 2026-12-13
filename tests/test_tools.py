@@ -41,10 +41,11 @@ def test_lecture_summary():
 
 def test_make_quiz_uses_a_term_from_the_requested_lecture():
     quiz = json.loads(tools.make_quiz(2))
+    question_term = quiz["question"].removeprefix("「").removesuffix("」の意味は？")
     term = next(
         entry
         for entry in tools.load_glossary()
-        if entry["lecture"] == 2 and entry["term"] in quiz["question"]
+        if entry["lecture"] == 2 and entry["term"] == question_term
     )
 
     assert quiz["question"] == f"「{term['term']}」の意味は？"
