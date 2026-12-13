@@ -13,11 +13,7 @@ from pydantic_ai.models.test import TestModel
 
 from app.agent import agent
 
-<<<<<<< HEAD
-BASE_TOOLS = {"search_glossary", "get_lecture_summary", "make_quiz"}
-=======
-BASE_TOOLS = {"search_materials"}
->>>>>>> 03d0fd36d58ada1ac1366c0d485ac103ef44ca52
+BASE_TOOLS = {"search_materials", "make_quiz"}
 
 
 def _parts(result, kind):
